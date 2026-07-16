@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #05060a;
+  color: #e5e7f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient gradient blobs */
+.bg-aurora::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 60vh;
+  background:
+    radial-gradient(40% 60% at 20% 30%, rgba(91,107,255,0.35), transparent 60%),
+    radial-gradient(35% 55% at 80% 20%, rgba(168,85,247,0.30), transparent 60%),
+    radial-gradient(40% 50% at 60% 70%, rgba(34,211,238,0.22), transparent 60%);
+  filter: blur(30px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #7c8cff, #22d3ee, #a855f7, #7c8cff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+}
+
+.card-glow {
+  position: relative;
+  transition: transform .35s ease, border-color .35s ease;
+}
+.card-glow:hover { transform: translateY(-6px); border-color: rgba(124,140,255,0.5); }
+.card-glow::after {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(240px circle at var(--mx,50%) var(--my,0%), rgba(124,140,255,0.18), transparent 60%);
+  opacity: 0; transition: opacity .35s ease; pointer-events: none;
+}
+.card-glow:hover::after { opacity: 1; }
+
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+::selection { background: rgba(124,140,255,0.35); }
